@@ -1,0 +1,393 @@
+[
+    // Leader key
+    {
+        "command": "workbench.action.showAllEditors",
+        "key": "space ,",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "command": "workbench.action.quickTextSearch",
+        "key": "space /",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "command": "workbench.action.quickTextSearch",
+        "key": "space s g",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    // <leader>sw: tim tu duoi con tro trong ca project (Find in Files tu dien tu).
+    {
+        "command": "workbench.action.findInFiles",
+        "key": "space s w",
+        "when": "vim.mode == 'Normal' && editorTextFocus"
+    },
+    // <leader>ff: tim file.
+    {
+        "command": "workbench.action.quickOpen",
+        "key": "space f f",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    // Disabled key
+    {
+        "command": "-extension.vim_tab",
+        "key": "tab",
+        "when": "editorTextFocus && vim.active && !inDebugRepl && !inlineEditIsVisible && vim.mode != 'Insert'"
+    },
+    {
+        "command": "-extension.vim_shift+tab",
+        "key": "shift+tab"
+    },
+    {
+        "key": "ctrl+=",
+        "command": "-workbench.action.zoomIn"
+    },
+    {
+        "key": "ctrl+-",
+        "command": "-workbench.action.zoomOut"
+    },
+    // j/k trong cell (Vim Normal): ở mép cell thì nhảy sang cell khác ('both' =
+    // cell 1 dòng/rỗng). Di chuyển dòng trong cell để Vim tự xử lý (đừng dùng
+    // cursorDown/cursorUp: nó đi vòng qua Vim làm Vim giữ vị trí con trỏ cũ, h/l
+    // sẽ nhảy ngược về chỗ đó).
+    {
+        "key": "j",
+        "command": "notebook.focusNextEditor",
+        "when": "vim.mode == 'Normal' && editorTextFocus && inputFocus && notebookEditorFocused && (notebookEditorCursorAtBoundary == 'bottom' || notebookEditorCursorAtBoundary == 'both')"
+    },
+    {
+        "key": "k",
+        "command": "notebook.focusPreviousEditor",
+        "when": "vim.mode == 'Normal' && editorTextFocus && inputFocus && notebookEditorFocused && (notebookEditorCursorAtBoundary == 'top' || notebookEditorCursorAtBoundary == 'both')"
+    },
+    // Cell command mode (Esc) theo kieu Vim: yy / dd / x / p / P.
+    // jupyter-keymap dung c/x/v/dd kieu Jupyter, trong do `dd` xoa han (khong
+    // vao clipboard) va `v` la paste - nguoc phan xa Vim. Go c/v/dd cua no,
+    // giu `x` (da la cut). Xoa han khong dung clipboard: phim Delete (default).
+    // `when` giong y cua jupyter-keymap.
+    //
+    // Clipboard: copy/cut cell ghi source ra system clipboard (vim `p` trong
+    // cell khac dan duoc code), nhung paste cell CHI doc clipboard noi bo cua
+    // notebook. => yank text bang vim roi Esc, `p` van dan cell copy truoc do,
+    // khong phai text vua yank.
+    {
+        "key": "c",
+        "command": "-notebook.cell.copy"
+    },
+    {
+        "key": "v",
+        "command": "-notebook.cell.paste"
+    },
+    {
+        "key": "d d",
+        "command": "-notebook.cell.delete"
+    },
+    {
+        "key": "y y",
+        "command": "notebook.cell.copy",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "d d",
+        "command": "notebook.cell.cut",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "p",
+        "command": "notebook.cell.paste",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "shift+p",
+        "command": "notebook.cell.pasteAbove",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "y",
+        "command": "-notebook.cell.changeToCode"
+    },
+    {
+        "key": "c",
+        "command": "notebook.cell.changeToCode",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "alt+j",
+        "command": "notebook.cell.moveDown",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "alt+k",
+        "command": "notebook.cell.moveUp",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "shift+j",
+        "command": "list.expandSelectionDown",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    {
+        "key": "shift+k",
+        "command": "list.expandSelectionUp",
+        "when": "notebookEditorFocused && !inputFocus && !notebookOutputInputFocused"
+    },
+    // Font zoom
+    {
+        "key": "ctrl+=",
+        "command": "editor.action.fontZoomIn",
+        "when": "editorTextFocus && !terminalFocus"
+    },
+    {
+        "key": "ctrl+-",
+        "command": "editor.action.fontZoomOut",
+        "when": "editorTextFocus && !terminalFocus"
+    },
+    {
+        "key": "ctrl+0",
+        "command": "editor.action.fontZoomReset",
+        "when": "editorTextFocus && !terminalFocus"
+    },
+    {
+        "key": "ctrl+=",
+        "command": "workbench.action.terminal.fontZoomIn",
+        "when": "!editorTextFocus && terminalFocus"
+    },
+    {
+        "key": "ctrl+-",
+        "command": "workbench.action.terminal.fontZoomOut",
+        "when": "!editorTextFocus && terminalFocus"
+    },
+    {
+        "key": "ctrl+0",
+        "command": "workbench.action.terminal.fontZoomReset",
+        "when": "!editorTextFocus && terminalFocus"
+    },
+    // Navigation
+    {
+        "command": "editor.action.moveLinesDownAction",
+        "key": "alt+j",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+    {
+        "command": "editor.action.moveLinesUpAction",
+        "key": "alt+k",
+        "when": "editorTextFocus && !editorReadonly"
+    },
+    // Code action
+    {
+        "key": "space c r",
+        "command": "editor.action.rename",
+        "when": "vim.mode == 'Normal' && editorTextFocus"
+    },
+    {
+        "command": "editor.action.showHover",
+        "key": "shift+k",
+        "when": "vim.mode == 'Normal' && editorTextFocus"
+    },
+    {
+        "command": "editor.action.codeAction",
+        "key": "space c a",
+        "when": "vim.mode == 'Normal' && editorTextFocus"
+    },
+    {
+        "command": "selectNextCodeAction",
+        "key": "ctrl+n",
+        "when": "codeActionMenuVisible"
+    },
+    {
+        "command": "selectPrevCodeAction",
+        "key": "ctrl+p",
+        "when": "codeActionMenuVisible"
+    },
+    {
+        "command": "jupyter.execSelectionInteractive",
+        "key": "ctrl+enter",
+        "when": "editorTextFocus && !notebookEditorFocused && editorLangId == 'python'"
+    },
+    {
+        "command": "java.debug.runJavaFile",
+        "key": "ctrl+enter",
+        "when": "editorTextFocus && !notebookEditorFocused && editorLangId == 'java' && resourceExtname == '.java'"
+    },
+    // Editor
+    {
+        "command": "workbench.action.closeActiveEditor",
+        "key": "space b d",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "command": "workbench.action.closeEditorsToTheLeft",
+        "key": "space b l",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "command": "workbench.action.closeEditorsToTheRight",
+        "key": "space b r",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "key": "space b o",
+        "command": "workbench.action.closeOtherEditors",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "key": "space space",
+        "command": "workbench.action.quickOpen",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    // Group
+    {
+        "command": "workbench.action.navigateLeft",
+        "key": "ctrl+h",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus"
+    },
+    {
+        "command": "workbench.action.navigateRight",
+        "key": "ctrl+l",
+        "when": "vim.mode == 'Normal' && (editorTextFocus || !inputFocus) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus"
+    },
+    {
+        "command": "workbench.action.splitEditorDown",
+        "key": "space -",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "command": "workbench.action.splitEditorRight",
+        "key": "space shift+\\",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "command": "workbench.action.closeEditorsInGroup",
+        "key": "space w d",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    // File explorer openning
+    {
+        "key": "space e",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.action.toggleSidebarVisibility",
+                "workbench.files.action.focusFilesExplorer"
+            ]
+        },
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus) && !sideBarVisible"
+    },
+    {
+        "key": "space e",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.action.toggleSidebarVisibility",
+                "workbench.action.focusActiveEditorGroup"
+            ]
+        },
+        "when": "sideBarFocus && listFocus && !inputFocus"
+    },
+    {
+        "key": "space e",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus) && sideBarVisible && !sideBarFocus",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    // File explorer shortcut
+    {
+        "key": "enter",
+        "command": "list.toggleExpand",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && explorerResourceIsFolder && !inputFocus"
+    },
+    {
+        "key": "r",
+        "command": "renameFile",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    {
+        "key": "d",
+        "command": "deleteFile",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    {
+        "key": "a",
+        "command": "explorer.newFile",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    {
+        "key": "enter",
+        "command": "explorer.openAndPassFocus",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceIsFolder && !inputFocus"
+    },
+    {
+        "key": "y",
+        "command": "filesExplorer.copy",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    {
+        "key": "x",
+        "command": "filesExplorer.cut",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    {
+        "key": "p",
+        "command": "filesExplorer.paste",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    {
+        "key": "s",
+        "command": "explorer.openToSide",
+        "when": "filesExplorerFocus && foldersViewVisible && !explorerResourceIsRoot && !explorerResourceReadonly && !inputFocus"
+    },
+    // Workbench
+    {
+        "command": "workbench.action.quickOpenSelectNext",
+        "key": "ctrl+n",
+        "when": "inQuickOpen"
+    },
+    {
+        "command": "workbench.action.quickOpenSelectPrevious",
+        "key": "ctrl+p",
+        "when": "inQuickOpen"
+    },
+    {
+        "command": "workbench.action.terminal.toggleTerminal",
+        "key": "ctrl+/",
+        "when": "terminal.active"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "workbench.action.toggleActivityBarVisibility"
+    },
+    {
+        "key": "space x x",
+        "command": "workbench.panel.markers.view.focus",
+        "when": "(vim.mode == 'Normal' && (editorTextFocus || (listFocus && !inputFocus)) || activeCustomEditorId == 'pdf.preview' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus)"
+    },
+    {
+        "key": "space x x",
+        "command": "workbench.action.togglePanel",
+        "when": "problemFocus && !inputFocus"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "-extension.vim_ctrl+b",
+        "when": "editorTextFocus && vim.active && vim.use<C-b> && !inDebugRepl && vim.mode != 'Insert'"
+    },
+    {
+        "key": "tab",
+        "command": "editor.action.indentLines",
+        "when": "editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible && (vim.mode == 'Normal' || vim.mode == 'Visual' || vim.mode == 'VisualLine' || vim.mode == 'VisualBlock')"
+    },
+    {
+        "key": "shift+tab",
+        "command": "outdent",
+        "when": "editorTextFocus && !editorReadonly && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && !inlineSuggestionVisible && (!vim.active || vim.mode == 'Normal' || vim.mode == 'Visual' || vim.mode == 'VisualLine' || vim.mode == 'VisualBlock')"
+    },
+    // Suggest widget: Ctrl+N / Ctrl+P chọn gợi ý lên/xuống.
+    {
+        "key": "ctrl+n",
+        "command": "selectNextSuggestion",
+        "when": "suggestWidgetVisible && textInputFocus"
+    },
+    {
+        "key": "ctrl+p",
+        "command": "selectPrevSuggestion",
+        "when": "suggestWidgetVisible && textInputFocus"
+    },
+]

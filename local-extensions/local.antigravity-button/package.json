@@ -1,0 +1,39 @@
+{
+  "name": "antigravity-button",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravityButton.open",
+        "title": "Open Antigravity",
+        "icon": {
+          "light": "light.svg",
+          "dark": "dark.svg"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "antigravityButton.open",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "icon": "dark.svg",
+          "id": "antigravity-secondary",
+          "title": "Antigravity"
+        }
+      ]
+    }
+  }
+}

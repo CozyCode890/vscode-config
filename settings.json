@@ -1,0 +1,253 @@
+{
+    "java.inlayHints.parameterNames.enabled": "all",
+    "window.menuStyle": "custom",
+    "editor.fontSize": 17,
+    "editor.lightbulb.enabled": "off",
+    "editor.lineHeight": 1.5,
+    "editor.smoothScrolling": true,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "vim.easymotion": true,
+    "vim.incsearch": true,
+    "vim.useSystemClipboard": true,
+    "vim.useCtrlKeys": true,
+    "vim.hlsearch": true,
+    "vim.handleKeys": {
+        "<C-h>": false
+    },
+    // Settings Sync không có setting riêng theo hệ điều hành, nên các key gắn
+    // với đường dẫn/cấu hình Windows được loại khỏi đồng bộ (obtainIMCmd và
+    // switchIMCmd đã được VSCodeVim mặc định loại khỏi Sync nên không cần liệt kê).
+    "settingsSync.ignoredSettings": [
+        "vim.autoSwitchInputMethod.enable",
+        "todo-tree.ripgrep.ripgrep"
+    ],
+    // keybindings.json không có phím nào chỉ dành cho Windows -> dùng chung một
+    // bộ cho cả Windows và Linux (mặc định Sync tách riêng theo hệ điều hành).
+    "settingsSync.keybindingsPerPlatform": false,
+    // Extension chỉ có ích trên Windows: Sync không cài/gỡ chúng trên Linux.
+    "settingsSync.ignoredExtensions": [
+        "code-nature.nilesoft-shell-file-formatter",
+        "ms-vscode.powershell",
+        "illixion.vscode-vibrancy-continued"
+    ],
+    // >>> windows
+    "vim.autoSwitchInputMethod.enable": true,
+    "vim.autoSwitchInputMethod.defaultIM": "en",
+    "vim.autoSwitchInputMethod.obtainIMCmd": "{{HOME}}\\UniKey\\UniKeyNT.exe --get",
+    "vim.autoSwitchInputMethod.switchIMCmd": "{{HOME}}\\UniKey\\UniKeyNT.exe --set {im}",
+    // <<< windows
+    "editor.find.autoFindInSelection": "multiline",
+    "vim.visualModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "="
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "j"
+            ],
+            "after": [
+                "g",
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "k"
+            ],
+            "after": [
+                "g",
+                "k"
+            ]
+        },
+    ],
+    "vim.commandLineModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "ư"
+            ],
+            "after": [
+                "w"
+            ]
+        }
+    ],
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "="
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "<Esc>"
+            ],
+            "commands": [
+                ":nohl"
+            ]
+        },
+    ],
+    "problems.sortOrder": "position",
+    "extensions.experimental.affinity": {
+        "vscodevim.vim": 1
+    },
+    "editor.codeLens": false,
+    "workbench.editor.showTabIndex": true,
+    "window.density.editorTabHeight": "compact",
+    "editor.minimap.enabled": false,
+    "editor.scrollbar.horizontal": "hidden",
+    "editor.scrollbar.vertical": "hidden",
+    "workbench.editor.titleScrollbarVisibility": "hidden",
+    "editor.scrollbar.horizontalScrollbarSize": 0,
+    "workbench.tree.indent": 16,
+    "workbench.startupEditor": "none",
+    "workbench.tips.enabled": false,
+    "editor.stickyScroll.enabled": false,
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.tree.renderIndentGuides": "none",
+    "explorer.confirmDragAndDrop": false,
+    "explorer.decorations.badges": false,
+    "git.decorations.enabled": false,
+    "editor.fontLigatures": true,
+    "errorLens.messageBackgroundMode": "message",
+    "errorLens.problemRangeDecorationEnabled": true,
+    "workbench.colorCustomizations": {
+        "editorCursor.background": "#000000",
+        "editorOverviewRuler.wordHighlightStrongForeground": "#0000",
+        "editorOverviewRuler.selectionHighlightForeground": "#0000",
+        "editorOverviewRuler.rangeHighlightForeground": "#0000",
+        "editorOverviewRuler.wordHighlightForeground": "#0000",
+        "editorOverviewRuler.bracketMatchForeground": "#0000",
+        "editorOverviewRuler.findMatchForeground": "#0000",
+        "editorOverviewRuler.modifiedForeground": "#0000",
+        "editorOverviewRuler.deletedForeground": "#0000",
+        "editorOverviewRuler.warningForeground": "#0000",
+        "editorOverviewRuler.addedForeground": "#0000",
+        "editorOverviewRuler.errorForeground": "#0000",
+        "editorOverviewRuler.infoForeground": "#0000",
+        "editorOverviewRuler.border": "#0000",
+        "terminal.background": "#00000000",
+        "editorPane.background": "#1e1e1e00",
+        "editorGroupHeader.tabsBackground": "#1e1e1e00",
+        "editorGroupHeader.noTabsBackground": "#1e1e1e00",
+        "breadcrumb.background": "#1e1e1e00",
+        "editorGutter.background": "#1e1e1e00",
+        "panel.background": "#1e1e1e00",
+        "tab.activeBackground": "#1e1e1e00",
+        "tab.unfocusedActiveBackground": "#1e1e1e00",
+        "sideBar.background": "#1e1e1ecc",
+        "sideBarTitle.background": "#1e1e1ecc",
+        "activityBar.background": "#1e1e1ecc",
+        "editor.background": "#1e1e1ecc",
+        "tab.inactiveBackground": "#1e1e1ecc",
+        "tab.unfocusedInactiveBackground": "#1e1e1ecc",
+        "terminalStickyScroll.background": "#1e1e1ecc",
+        "editorWidget.background": "#1e1e1ee6",
+        "editorHoverWidget.background": "#1e1e1ee6",
+        "editorSuggestWidget.background": "#1e1e1ee6",
+        "notifications.background": "#1e1e1ee6",
+        "notificationCenterHeader.background": "#1e1e1ee6",
+        "menu.background": "#1e1e1ee6",
+        "quickInput.background": "#1e1e1ee6",
+        "editor.lineHighlightBorder": "#00000000"
+    },
+    "scm.diffDecorations": "none",
+    "editor.guides.indentation": false,
+    "editor.renderWhitespace": "none",
+    "editor.overviewRulerBorder": false,
+    "editor.quickSuggestions": {
+        "strings": "off"
+    },
+    "editor.acceptSuggestionOnEnter": "smart",
+    "editor.suggest.selectionMode": "always",
+    "editor.scrollbar.verticalScrollbarSize": 0,
+    "explorer.confirmDelete": false,
+    "security.workspace.trust.enabled": false,
+    "editor.fontFamily": "'CaskaydiaCove NFM', 'CaskaydiaCove NF', monospace",
+    "files.trimFinalNewlines": true,
+    "errorLens.enabledDiagnosticLevels": [
+        "error"
+    ],
+    "notebook.formatOnSave.enabled": true,
+    "notebook.output.textLineLimit": 500,
+    "notebook.cellToolbarLocation": {
+        "default": "right",
+        "jupyter-notebook": "left"
+    },
+    "editor.cursorBlinking": "solid",
+    "redhat.telemetry.enabled": false,
+    "files.autoSave": "onWindowChange",
+    "editor.formatOnSave": true,
+    "accessibility.signalOptions.volume": 0,
+    "jupyter.enableExtendedPythonKernelCompletions": true,
+    "workbench.iconTheme": "vscode-icons",
+    "terminal.integrated.enableMultiLinePasteWarning": "never",
+    "breadcrumbs.enabled": false,
+    "python.createEnvironment.trigger": "off",
+    "js/ts.inlayHints.parameterNames.enabled": "all",
+    "git.autofetch": true,
+    "window.openFoldersInNewWindow": "on",
+    "chat.viewSessions.enabled": false,
+    "java.debug.settings.vmArgs": "-Dstdout.encoding=UTF-8",
+    "jupyter.askForKernelRestart": false,
+    "editor.renderFinalNewline": "off",
+    "claudeCode.preferredLocation": "sidebar",
+    "claudeCode.hideOnboarding": true,
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -Xmx4G -Xms100m",
+    "python.analysis.typeCheckingMode": "basic",
+    "git.openRepositoryInParentFolders": "never",
+    "window.commandCenter": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "workbench.sideBar.location": "right",
+    "[markdown]": {
+        "editor.quickSuggestions": {
+            "other": "off",
+            "comments": "off",
+            "strings": "off"
+        },
+        "editor.wordBasedSuggestions": "off",
+        "editor.suggestOnTriggerCharacters": false,
+        "editor.acceptSuggestionOnEnter": "off",
+        "editor.acceptSuggestionOnCommitCharacter": false,
+        "editor.inlineSuggest.enabled": false
+    },
+    "[sql]": {
+        "editor.codeLens": true,
+        "editor.formatOnSave": false
+    },
+    "chat.disableAIFeatures": true,
+    "chat.agent.enabled": false,
+    // VS Code 1.148: chat.commandCenter.enabled, chat.sendElementsToChat.enabled,
+    // inlineChat.lineEmptyHint, inlineChat.lineNaturalLanguageHint đã bị gỡ.
+    // Thay bằng: chỉ báo Agent Status trên title bar (mặc định "compact" sẽ tự
+    // bật lại window.commandCenter), nút Copilot Sign In trên title bar, và nút
+    // inline chat hiện khi bôi đen (đang chạy experiment nên ghim cứng "off").
+    "chat.agentsControl.enabled": "hidden",
+    "chat.titleBar.signIn.enabled": false,
+    "inlineChat.affordance": "off",
+    "workbench.editor.empty.hint": "hidden",
+    "terminal.integrated.initialHint": false,
+    "workbench.settings.showAISearchToggle": false,
+    "workbench.secondarySideBar.defaultVisibility": "visible",
+    "antigravity.enableInlineDiff": false,
+    "git.allowForcePush": true,
+    "terminal.integrated.fontSize": 15,
+    // >>> windows
+    "todo-tree.ripgrep.ripgrep": "{{HOME}}\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-15.2.0-x86_64-pc-windows-msvc\\rg.exe",
+    // <<< windows
+    "window.systemColorTheme": "dark",
+    "window.autoDetectColorScheme": false,
+    "window.controlsStyle": "custom",
+    "database-client.capitalizeKeywordsWhenFormatting": true,
+    "workbench.productIconTheme": "fluent-icons",
+    "diffEditor.renderSideBySide": true,
+    "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+    "claudeCode.newLook": true,
+}
