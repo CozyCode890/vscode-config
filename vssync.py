@@ -469,8 +469,10 @@ def hook():
     if not changed:
         seen = json.loads(STATE.read_text(encoding="utf-8"))["seen"]
         changed = any((ids := installed(c)) is not None and sorted(ids) != seen.get(c) for c in found)
-    if changed:
-        sync()
+    if not changed:
+        sys.stdout.truncate(0)  # không có gì để đồng bộ thì im lặng
+        return 0
+    sync()
     return 0
 
 
@@ -530,7 +532,7 @@ def main(args):
         print(e, file=sys.stderr)
         code = e.code
     if is_hook:
-        text, sys.stdout = sys.stdout.getvalue().strip(), real
+        text, sys.stdout = sys.stdout.getvalue().strip("\0\n "), real
         if text and code == 0:
             print(json.dumps({"systemMessage": "vssync:\n" + text}, ensure_ascii=False))
         elif text:
