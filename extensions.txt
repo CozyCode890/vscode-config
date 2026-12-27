@@ -1,5 +1,6 @@
 anthropic.claude-code
-github.remotehub
+cweijan.dbclient-jdbc
+cweijan.vscode-mysql-client2
 google.google-antigravity
 local.antigravity-button
 ms-python.debugpy
