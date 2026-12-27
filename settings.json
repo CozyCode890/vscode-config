@@ -250,5 +250,5 @@
     "diffEditor.renderSideBySide": true,
     "diffEditor.useInlineViewWhenSpaceIsLimited": false,
     "claudeCode.newLook": true,
-    "python.defaultInterpreterPath": "{{HOME}}\\AppData\\Roaming\\uv\\python\\cpython-3.10.20-windows-x86_64-none\\python.exe",
+    "python.defaultInterpreterPath": "{{HOME}}\\.local\\bin\\python.exe",
 }
