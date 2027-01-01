@@ -16,6 +16,7 @@ ms-vscode.azure-repos
 ms-vscode.remote-repositories
 redhat.java
 tomoki1207.pdf
+usernamehw.errorlens
 vscjava.vscode-gradle
 vscjava.vscode-java-debug
 vscjava.vscode-java-dependency
