@@ -2,6 +2,7 @@ anthropic.claude-code
 cweijan.dbclient-jdbc
 cweijan.vscode-mysql-client2
 google.google-antigravity
+gruntfuggly.todo-tree
 local.antigravity-button
 ms-python.debugpy
 ms-python.python
